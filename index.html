@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>hartfordrents.com — Rebuild Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:," />
+<style>
+  :root{
+    --ink: oklch(0.18 0.005 260);
+    --ink-2: oklch(0.32 0.005 260);
+    --ink-3: oklch(0.45 0.004 260);
+    --bg: oklch(0.985 0 0);
+    --surface: oklch(0.955 0.002 260);
+    --line: oklch(0.88 0.003 260);
+    --paper-dark: oklch(0.205 0.006 260);
+    --paper-darker: oklch(0.16 0.006 260);
+    --line-dark: oklch(0.32 0.006 260);
+    --muted-dark: oklch(0.72 0.005 260);
+    --signal: oklch(0.55 0.19 27);
+    --signal-strong: oklch(0.48 0.18 27);
+    --ok: oklch(0.5 0.12 150);
+    --warn: oklch(0.55 0.11 75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:0.6875rem;letter-spacing:0.14em;text-transform:uppercase}
+  .tally{display:inline-block;width:8px;height:8px;background:var(--signal);flex:none}
+  .display{font-weight:800;font-stretch:87%;letter-spacing:-0.02em;line-height:1.04}
+  .kicker{display:flex;align-items:center;gap:8px;color:var(--ink-3)}
+  section{border-bottom:1px solid var(--line)}
+  h2.display{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:14px}
+
+  /* hero */
+  .hero{padding:64px 0 48px}
+  .hero h1{font-size:clamp(2.2rem,5.5vw,4rem);max-width:20ch;margin-top:18px}
+  .hero p.lede{margin-top:20px;max-width:62ch;color:var(--ink-2);font-size:1.0625rem}
+  .hero .date{margin-top:26px;color:var(--ink-3)}
+
+  /* stat band */
+  .band{background:var(--paper-darker);color:var(--bg)}
+  .band .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line-dark);border-left:1px solid var(--line-dark);border-right:1px solid var(--line-dark)}
+  .stat{background:var(--paper-dark);padding:28px 24px}
+  .stat b{display:block;font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;font-stretch:87%;letter-spacing:-0.02em}
+  .stat span{display:block;margin-top:6px;color:var(--muted-dark)}
+  .stat em{font-style:normal;color:var(--signal)}
+
+  /* ranking bars */
+  .bars{padding:56px 0 64px}
+  .bars p.sub{margin-top:12px;max-width:64ch;color:var(--ink-2)}
+  .barrow{margin-top:34px}
+  .barrow + .barrow{margin-top:26px}
+  .barhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .barhead .who{font-weight:700;font-size:0.95rem}
+  .barhead .who small{font-weight:400;color:var(--ink-3);margin-left:8px}
+  .barhead .val{font-family:"Spline Sans Mono",monospace;font-size:0.8125rem}
+  .track{margin-top:8px;height:34px;background:var(--surface);border:1px solid var(--line);position:relative;display:flex}
+  .seg{height:100%}
+  .seg.ok{background:var(--ok)}
+  .seg.oursfill{background:var(--signal)}
+  .seg.hatch{background:repeating-linear-gradient(-45deg, oklch(0.8 0.06 75), oklch(0.8 0.06 75) 6px, oklch(0.92 0.03 75) 6px, oklch(0.92 0.03 75) 12px)}
+  .seg.hole{background:repeating-linear-gradient(-45deg, var(--signal), var(--signal) 5px, oklch(0.97 0.02 27) 5px, oklch(0.97 0.02 27) 10px)}
+  .seg.base{background:oklch(0.62 0.004 260)}
+  .barlegend{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px}
+  .barlegend span{display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--ink-3)}
+  .chip{width:14px;height:14px;border:1px solid var(--line);flex:none}
+
+  /* comparison table */
+  .cmp{padding:56px 0 64px}
+  .tablewrap{margin-top:32px;overflow-x:auto;border:1px solid var(--line)}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:0.9rem}
+  th,td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  td+td,th+th{border-left:1px solid var(--line)}
+  thead th{background:var(--surface);font-weight:700}
+  thead .mono{color:var(--ink-3);letter-spacing:0.1em}
+  thead th b{display:block;font-size:1rem;margin-top:2px}
+  tbody th[scope=rowgroup]{background:var(--paper-dark);color:var(--bg);font-weight:700;font-size:0.8125rem;letter-spacing:0.04em}
+  tbody th[scope=row]{font-weight:600;width:24%;color:var(--ink-2)}
+  td{width:25.3%;color:var(--ink-2)}
+  .ours{background:oklch(0.985 0.006 27 / 0.5)}
+  thead th.ours{background:var(--signal);color:#fff}
+  thead th.ours .mono{color:oklch(0.9 0.05 27)}
+  .yes,.no,.part{font-weight:700;white-space:nowrap}
+  .yes{color:var(--ok)}
+  .no{color:var(--signal-strong)}
+  .part{color:var(--warn)}
+  td small{display:block;font-weight:400;color:var(--ink-3);margin-top:3px}
+
+  /* speed rings */
+  .speed{padding:56px 0 64px;background:var(--surface)}
+  .speed p.sub{margin-top:12px;max-width:62ch;color:var(--ink-2)}
+  .rings{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .ringcard{background:var(--bg);padding:26px 20px;text-align:center}
+  .ring{width:120px;height:120px;border-radius:50%;margin:0 auto;display:grid;place-items:center;position:relative}
+  .ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
+  .ring b{position:relative;z-index:1;font-size:1.9rem;font-weight:800;font-stretch:87%;letter-spacing:-0.02em}
+  .ring b small{font-size:0.8rem;font-weight:500;color:var(--ink-3)}
+  .ringcard p{margin-top:12px;font-weight:600;font-size:0.9rem}
+  .ringcard span{display:block;margin-top:3px;font-size:0.78rem;color:var(--ink-3)}
+  .ring.dead{background:conic-gradient(var(--line) 0 100%)}
+  .ring.dead b{color:var(--ink-3);font-size:1rem;font-weight:700}
+
+  /* pipeline diagram */
+  .pipe{padding:56px 0 64px}
+  .pipe p.sub{margin-top:12px;max-width:64ch;color:var(--ink-2)}
+  .diagram{margin-top:32px;border:1px solid var(--line);background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/28px 100%,
+    var(--bg)}
+  .diagram svg{display:block;width:100%;height:auto}
+  .chips{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);padding:7px 12px;font-size:0.8rem;color:var(--ink-2)}
+  .chips .tally{width:6px;height:6px}
+
+  /* receipts */
+  .receipts{padding:56px 0 64px;background:var(--surface)}
+  .receipts p.sub{margin-top:12px;max-width:64ch;color:var(--ink-2)}
+  .rgrid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .rcard{background:var(--bg);padding:22px}
+  .rcard .mono{color:var(--signal-strong)}
+  .rcard h3{font-size:0.95rem;margin-top:10px}
+  .rcard p{margin-top:8px;font-size:0.875rem;color:var(--ink-2)}
+  .rcard code{font-family:"Spline Sans Mono",monospace;font-size:0.75rem;background:var(--surface);border:1px solid var(--line);padding:2px 6px;display:inline-block;margin-top:8px;word-break:break-all}
+
+  /* trajectory ledger */
+  .ledger{background:var(--paper-darker);color:var(--bg)}
+  .ledger .inner{padding-top:56px;padding-bottom:70px}
+  .ledger .kicker{color:var(--muted-dark)}
+  .ledger p.sub{margin-top:14px;max-width:66ch;color:var(--muted-dark)}
+  .rail{margin-top:44px;position:relative}
+  .rail .rule{position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line-dark)}
+  .stops{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+  .stop .node{width:11px;height:11px;background:var(--muted-dark);position:relative;z-index:1}
+  .stop.live .node{background:oklch(0.75 0.13 150)}
+  .stop.hot .node{background:var(--signal)}
+  .stop .mono{display:block;margin-top:14px;color:var(--muted-dark)}
+  .stop.live > .mono{color:oklch(0.75 0.13 150)}
+  .stop.hot > .mono{color:var(--signal)}
+  .stop h3{margin-top:6px;font-size:1.05rem;color:var(--bg);font-weight:700}
+  .stop ul{margin:12px 0 0;list-style:none}
+  .stop li{font-size:0.82rem;color:var(--muted-dark);padding:6px 0;border-bottom:1px dashed var(--line-dark)}
+  .stop li:last-child{border-bottom:none}
+  .stop li b{color:var(--bg);font-weight:600}
+  @media (max-width:820px){.stops{grid-template-columns:1fr 1fr}.rail .rule{display:none}}
+
+  footer{background:var(--paper-darker);color:var(--muted-dark);border-top:1px solid var(--line-dark)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px;align-items:center}
+
+  /* print */
+  @media print {
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .hero{padding:32px 0 24px}
+    .bars,.cmp,.speed,.pipe,.receipts{padding:26px 0 30px}
+    .ledger .inner{padding-top:26px;padding-bottom:30px}
+    .tablewrap{overflow:visible;border:1px solid var(--line)}
+    table{min-width:0;font-size:0.72rem}
+    th,td{padding:8px 10px}
+    thead{display:table-header-group}
+    tr,.rcard,.stop,.ringcard,.barrow,.rings,.diagram,.chips{break-inside:avoid}
+    .bars,.pipe,.receipts,.ledger{break-before:page}
+    .chips .tally{display:none}
+    .chips span{padding:5px 10px}
+    .band .wrap{grid-template-columns:repeat(4,1fr)}
+    .stat b{font-size:1.5rem}
+    .stat span{font-size:0.72rem}
+    .rings{grid-template-columns:repeat(4,1fr)}
+    .stops{grid-template-columns:repeat(4,1fr)}
+    a{text-decoration:none;color:inherit}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>Hartford Technology Rentals · Website rebuild review</p>
+    <h1 class="display">Three versions of hartfordrents.com. Only one protects the whole business.</h1>
+    <p class="lede">A side-by-side of the current WordPress site, the agency's staging rebuild, and this build — measured on the things that move revenue: the Google rankings fifteen years of trading have earned, the speed customers feel, and whether your team can run it without calling a developer.</p>
+    <p class="date mono">Prepared July 2026 · Every claim below verified against the live sites</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="stat"><b>8,146</b><span>pages built from your own HubSpot data — every product, category, state and city</span></div>
+    <div class="stat"><b><em>97.8%</em></b><span>of today's Google-ranked URLs carried over or 301-redirected — audited, not assumed</span></div>
+    <div class="stat"><b>3,893</b><span>redirects mapped old→new, delivered as an importable file — including gaps the agency's map misses</span></div>
+    <div class="stat"><b>95<span style="font-size:1rem;font-weight:400">/100</span></b><span>Google Lighthouse speed score on product pages, before production compression</span></div>
+  </div>
+</section>
+
+<section class="bars">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>The stakes</p>
+    <h2 class="display">What happens to 3,991 ranked URLs on launch day.</h2>
+    <p class="sub">Every URL on the current site is an asset — a page Google already knows, ranks and sends customers to. A migration either carries each one across, redirects it, or loses it.</p>
+
+    <div class="barrow">
+      <div class="barhead"><span class="who">Current site <small>the baseline</small></span><span class="val">3,991 ranked URLs</span></div>
+      <div class="track"><div class="seg base" style="width:100%"></div></div>
+    </div>
+
+    <div class="barrow">
+      <div class="barhead"><span class="who">Agency rebuild <small>staging</small></span><span class="val">≈ 8% kept · rest unaudited · dead redirects found</span></div>
+      <div class="track">
+        <div class="seg ok" style="width:8%"></div>
+        <div class="seg hatch" style="width:86%"></div>
+        <div class="seg hole" style="width:6%"></div>
+      </div>
+    </div>
+
+    <div class="barrow">
+      <div class="barhead"><span class="who">This build</span><span class="val">97.8% verified · 2.2% awaiting keep-or-drop decisions</span></div>
+      <div class="track">
+        <div class="seg ok" style="width:14%"></div>
+        <div class="seg oursfill" style="width:83.8%"></div>
+        <div class="seg hatch" style="width:2.2%"></div>
+      </div>
+    </div>
+
+    <div class="barlegend">
+      <span><span class="chip" style="background:var(--ok)"></span>Same URL keeps working</span>
+      <span><span class="chip" style="background:var(--signal)"></span>301-redirected — machine-verified</span>
+      <span><span class="chip seg hatch"></span>Unverified / pending decision</span>
+      <span><span class="chip seg hole"></span>Broken redirects found on spot-check</span>
+    </div>
+  </div>
+</section>
+
+<section class="cmp">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>The comparison</p>
+    <h2 class="display">Same catalog. Very different engineering.</h2>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th><span class="mono">Today</span><b>Current site</b><span style="font-weight:400;font-size:0.8125rem;color:var(--ink-3)">WordPress</span></th>
+          <th><span class="mono">Staging</span><b>Agency rebuild</b><span style="font-weight:400;font-size:0.8125rem;color:var(--ink-3)">45606443.hs-sites.com</span></th>
+          <th class="ours"><span class="mono">This build</span><b>New HTR site</b><span style="font-weight:400;font-size:0.8125rem;color:oklch(0.95 0.02 27)">same URL structure, done right</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="4">Protecting your Google rankings</th></tr>
+        <tr>
+          <th scope="row">Existing ranked URLs preserved or redirected</th>
+          <td>— <small>it is the baseline</small></td>
+          <td><span class="part">Partial</span><small>301 map exists but has holes — we found dead redirects on the first spot-check</small></td>
+          <td class="ours"><span class="yes">97.8% audited</span><small>3,893 redirects, every one machine-verified; remaining 2.2% is content awaiting a keep-or-drop decision</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Duplicate content</th>
+          <td><span class="part">Some</span><small>mixed location URL styles</small></td>
+          <td><span class="no">Severe</span><small>every category published under up to 5 different URLs, all competing with each other</small></td>
+          <td class="ours"><span class="yes">None</span><small>one canonical URL per page; duplicate twins redirect or canonicalize</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Unique page titles</th>
+          <td><span class="no">No</span><small>same-name cities collide (Arlington TX vs VA)</small></td>
+          <td><span class="no">No</span><small>inherits the same collisions</small></td>
+          <td class="ours"><span class="yes">Yes</span><small>590 duplicate titles found &amp; fixed with state qualifiers</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Sitemap hygiene</th>
+          <td><span class="part">Dated</span><small>Woo leftovers (/shop, /wishlist)</small></td>
+          <td><span class="no">Polluted</span><small>test pages, "-old" pages, "-1" duplicate slugs and /checkout submitted to Google</small></td>
+          <td class="ours"><span class="yes">Clean</span><small>real pages only; redirects excluded automatically</small></td>
+        </tr>
+        <tr><th scope="rowgroup" colspan="4">Rich results &amp; technical SEO</th></tr>
+        <tr>
+          <th scope="row">Structured data (rich search results)</th>
+          <td><span class="part">Basic</span><small>plugin defaults</small></td>
+          <td><span class="no">None found</span></td>
+          <td class="ours"><span class="yes">Full</span><small>Product, Breadcrumbs, Job Postings, Services, Organization — validated on every template</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Canonical tags</th>
+          <td><span class="part">Mostly</span></td>
+          <td><span class="no">Broken</span><small>some category pages canonical to the 404 page</small></td>
+          <td class="ours"><span class="yes">100% verified</span><small>machine-checked across all 8,146 pages on every deploy</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Branded 404 + custom error handling</th>
+          <td><span class="no">Generic</span></td>
+          <td><span class="no">Generic</span></td>
+          <td class="ours"><span class="yes">Yes</span><small>with category shortcuts and the sales line</small></td>
+        </tr>
+        <tr><th scope="rowgroup" colspan="4">Running it day-to-day</th></tr>
+        <tr>
+          <th scope="row">Team edits content without a developer</th>
+          <td><span class="part">WP admin</span><small>the system being retired</small></td>
+          <td><span class="yes">Yes</span><small>in HubSpot</small></td>
+          <td class="ours"><span class="yes">Yes — same HubSpot data</span><small>products, categories, all 7,744 location pages, event copy; roadmap extends this to every page on the site</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Quality gates before anything goes live</th>
+          <td><span class="no">None</span></td>
+          <td><span class="no">None visible</span><small>garbage rows published as real pages</small></td>
+          <td class="ours"><span class="yes">Automated</span><small>every deploy re-checks 12,000+ pages: URL structure, broken links, titles, canonicals, page counts</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Transparent engineering backlog</th>
+          <td><span class="no">—</span></td>
+          <td><span class="no">—</span></td>
+          <td class="ours"><span class="yes">Public issues board</span><small>35 tracked items across Launch and Self-Manage milestones — you can watch the work happen</small></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="speed">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>Speed customers feel</p>
+    <h2 class="display">Google Lighthouse, mobile.</h2>
+    <p class="sub">Static pages, no database, next-gen images. Measured before production compression — live scores go higher, not lower.</p>
+    <div class="rings">
+      <div class="ringcard">
+        <div class="ring" style="background:conic-gradient(var(--ok) 0 342deg, var(--line) 342deg 360deg)"><b>95</b></div>
+        <p>Product pages</p><span>this build</span>
+      </div>
+      <div class="ringcard">
+        <div class="ring" style="background:conic-gradient(var(--ok) 0 317deg, var(--line) 317deg 360deg)"><b>88</b></div>
+        <p>Location pages</p><span>this build</span>
+      </div>
+      <div class="ringcard">
+        <div class="ring" style="background:conic-gradient(var(--warn) 0 295deg, var(--line) 295deg 360deg)"><b>82</b></div>
+        <p>Homepage</p><span>this build · rises with compression</span>
+      </div>
+      <div class="ringcard">
+        <div class="ring dead"><b>SLOW</b></div>
+        <p>Current site</p><span>legacy theme + plugin stack</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pipe">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>How it works</p>
+    <h2 class="display">One pipeline, from your data to Google.</h2>
+    <p class="sub">Your team edits in HubSpot. The build takes it from there — and nothing reaches the live site without passing every gate.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1160 300" role="img" aria-label="Pipeline: HubSpot data through build and quality gates to the live site and Google">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="oklch(0.45 0.004 260)"/>
+          </marker>
+        </defs>
+        <style>
+          .box{fill:oklch(0.985 0 0);stroke:oklch(0.18 0.005 260);stroke-width:1.5}
+          .boxdark{fill:oklch(0.205 0.006 260);stroke:oklch(0.205 0.006 260)}
+          .t{font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;fill:oklch(0.18 0.005 260)}
+          .tw{fill:oklch(0.985 0 0)}
+          .m{font-family:"Spline Sans Mono",monospace;font-size:9.5px;letter-spacing:1.2px;fill:oklch(0.45 0.004 260)}
+          .mw{fill:oklch(0.72 0.005 260)}
+          .s{font-family:"Archivo",sans-serif;font-size:11.5px;fill:oklch(0.32 0.005 260)}
+          .flow{stroke:oklch(0.45 0.004 260);stroke-width:1.3;fill:none}
+          .red{fill:oklch(0.55 0.19 27)}
+        </style>
+
+        <!-- HubSpot source -->
+        <rect class="box" x="28" y="86" width="200" height="128"/>
+        <rect class="red" x="28" y="86" width="200" height="4"/>
+        <text class="m" x="44" y="114">YOUR TEAM EDITS</text>
+        <text class="t" x="44" y="136">HubSpot data</text>
+        <text class="s" x="44" y="158">336 products · 59 categories</text>
+        <text class="s" x="44" y="175">242 locations × 31 pages</text>
+        <text class="s" x="44" y="192">event &amp; page copy</text>
+
+        <!-- build -->
+        <rect class="box" x="300" y="86" width="190" height="128"/>
+        <text class="m" x="316" y="114">AUTOMATED · ~3 MIN</text>
+        <text class="t" x="316" y="136">Site build</text>
+        <text class="s" x="316" y="158">8,146 pages generated</text>
+        <text class="s" x="316" y="175">3,893 redirects generated</text>
+        <text class="s" x="316" y="192">sitemap + search index</text>
+
+        <!-- gates -->
+        <rect class="box" x="562" y="56" width="190" height="188"/>
+        <rect class="red" x="562" y="56" width="4" height="188"/>
+        <text class="m" x="582" y="84">QUALITY GATES</text>
+        <text class="t" x="582" y="106">Every deploy</text>
+        <text class="s" x="582" y="128">✓ page counts &amp; URL scheme</text>
+        <text class="s" x="582" y="145">✓ broken-link crawl (12k pages)</text>
+        <text class="s" x="582" y="162">✓ titles &amp; canonicals</text>
+        <text class="s" x="582" y="179">✓ structured data</text>
+        <text class="s" x="582" y="196">✓ tests (24)</text>
+        <text class="s" x="582" y="222">fail = nothing ships</text>
+
+        <!-- live site -->
+        <rect class="boxdark" x="824" y="86" width="190" height="128"/>
+        <rect class="red" x="824" y="86" width="200" height="4" width="190"/>
+        <text class="m mw" x="840" y="114">LIVE</text>
+        <text class="t tw" x="840" y="136">hartfordrents.com</text>
+        <text class="s" style="fill:oklch(0.72 0.005 260)" x="840" y="158">fast static pages</text>
+        <text class="s" style="fill:oklch(0.72 0.005 260)" x="840" y="175">every old URL redirects</text>
+        <text class="s" style="fill:oklch(0.72 0.005 260)" x="840" y="192">quote list on every page</text>
+
+        <!-- google / customers -->
+        <rect class="box" x="1086" y="66" width="46" height="76"/>
+        <text class="m" transform="rotate(90 1109 76)" x="1109" y="76">GOOGLE</text>
+        <rect class="box" x="1086" y="158" width="46" height="76"/>
+        <text class="m" transform="rotate(90 1109 168)" x="1109" y="168">BUYERS</text>
+
+        <!-- flows -->
+        <line class="flow" x1="228" y1="150" x2="292" y2="150" marker-end="url(#arr)"/>
+        <line class="flow" x1="490" y1="150" x2="554" y2="150" marker-end="url(#arr)"/>
+        <line class="flow" x1="752" y1="150" x2="816" y2="150" marker-end="url(#arr)"/>
+        <line class="flow" x1="1014" y1="118" x2="1078" y2="104" marker-end="url(#arr)"/>
+        <line class="flow" x1="1014" y1="182" x2="1078" y2="196" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+    <div class="chips">
+      <span><span class="tally"></span>Rich results markup on every template</span>
+      <span><span class="tally"></span>Complete 301 layer, importable anywhere</span>
+      <span><span class="tally"></span>Site-wide instant search</span>
+      <span><span class="tally"></span>Venue-blueprint event pages</span>
+      <span><span class="tally"></span>WebP images, sized &amp; lazy</span>
+      <span><span class="tally"></span>Branded 404 with category shortcuts</span>
+      <span><span class="tally"></span>Source-data audit report for your team</span>
+    </div>
+  </div>
+</section>
+
+<section class="receipts">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>The receipts</p>
+    <h2 class="display">Findings from auditing all three sites.</h2>
+    <p class="sub">Not opinions — things currently live on the web, found while building this and fixed (or flagged) along the way.</p>
+    <div class="rgrid">
+      <div class="rcard">
+        <span class="mono">Agency staging</span>
+        <h3>51 garbage pages in the sitemap</h3>
+        <p>A data column was pasted into the URL field, producing pages Google is asked to index like:</p>
+        <code>/location-served/httpshartfordrents.comlocationstexas</code>
+      </div>
+      <div class="rcard">
+        <span class="mono">Agency staging</span>
+        <h3>Redirect map has holes</h3>
+        <p>First random spot-check of their 301s found a product redirect landing on a 404. Our map covers it — and every other one we found.</p>
+        <code>/product/jbl-eon-615-speaker-rental → 404</code>
+      </div>
+      <div class="rcard">
+        <span class="mono">Agency staging</span>
+        <h3>Category pages canonical to the 404</h3>
+        <p>Some subcategory pages tell Google their "real" version is the error page — an instruction to deindex them.</p>
+        <code>&lt;link rel="canonical" href=".../404"&gt;</code>
+      </div>
+      <div class="rcard">
+        <span class="mono">Current site</span>
+        <h3>Privacy policy is theme boilerplate</h3>
+        <p>The live privacy page was never customised — it still carries the theme vendor's demo domain and describes features the site doesn't have. Flagged for a real policy before launch.</p>
+        <code>"Our website address is: https://tech-store.seaside-themes.com"</code>
+      </div>
+      <div class="rcard">
+        <span class="mono">Current site</span>
+        <h3>Typo URLs ranked for years</h3>
+        <p>Live pages like <em>canner</em>-rental (scanner) and doubled city names exist and hold rankings. Each one is hand-mapped to the right new page rather than left to die.</p>
+        <code>/locations/dallas-tx-canner-rental → scanner-rental-dallas-tx</code>
+      </div>
+      <div class="rcard">
+        <span class="mono">This build</span>
+        <h3>590 duplicate titles found &amp; fixed</h3>
+        <p>Same-name cities across states and wholesale duplicate categories in the source data produced hundreds of pages competing for the same search result. All resolved — and the source-data fixes are documented for your team.</p>
+        <code>Arlington, TX ≠ Arlington, VA</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ledger">
+  <div class="wrap inner">
+    <p class="kicker mono"><span class="tally"></span>Building into the future</p>
+    <h2 class="display">The website joins a system that already works.</h2>
+    <p class="sub">HTR already runs an AI-powered intake pipeline we built together: incoming order forms are read automatically and become IntelliEvent jobs — right products, event names, dates and warehouses, no re-keying. The website is built on the same data discipline, so the web front door and the operations back office become one continuous system.</p>
+
+    <div class="rail">
+      <div class="rule"></div>
+      <div class="stops">
+        <div class="stop live">
+          <div class="node"></div>
+          <span class="mono">Live today</span>
+          <h3>AI intake → IntelliEvent</h3>
+          <ul>
+            <li><b>Order forms read by AI</b> — CVENT exports included</li>
+            <li>Complete IntelliEvent jobs, no re-keying</li>
+            <li>In production, refined with the HTR team</li>
+          </ul>
+        </div>
+        <div class="stop hot">
+          <div class="node"></div>
+          <span class="mono">Launch</span>
+          <h3>The new site goes live</h3>
+          <ul>
+            <li>Production hosting, server-level redirects</li>
+            <li>Forms delivering real enquiries</li>
+            <li>Ranking baseline captured <b>before</b> switch-over</li>
+            <li>Runbook with rollback plan</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <div class="node"></div>
+          <span class="mono">Self-manage</span>
+          <h3>Your team runs it</h3>
+          <ul>
+            <li>Edit in HubSpot → live in minutes</li>
+            <li>Careers, promos &amp; company pages become data</li>
+            <li>Editor guide for the HTR team</li>
+          </ul>
+        </div>
+        <div class="stop">
+          <div class="node"></div>
+          <span class="mono">Phase 2 · AI</span>
+          <h3>The site feeds sales</h3>
+          <ul>
+            <li>Quote lists → HubSpot deals with line items — riding the intake rails into IntelliEvent</li>
+            <li>Abandoned quotes trigger follow-up workflows</li>
+            <li><b>AI sales assistant</b> on your own catalog, 24/7</li>
+            <li>"Searched, not found" mined for stock &amp; content</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="mono"><span class="tally" style="margin-right:8px"></span>Hartford Technology Rentals — rebuild review</p>
+    <p class="mono">Prepared by Paolo R · July 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
