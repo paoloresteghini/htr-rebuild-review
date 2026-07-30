@@ -105,6 +105,30 @@
   .ring.dead{background:conic-gradient(var(--line) 0 100%)}
   .ring.dead b{color:var(--ink-3);font-size:1rem;font-weight:700}
 
+  /* SERP mockups */
+  .serp{padding:56px 0 64px}
+  .serp p.sub{margin-top:12px;max-width:64ch;color:var(--ink-2)}
+  .serpgrid{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .serppane{background:var(--bg);padding:24px}
+  .serppane > .mono{color:var(--ink-3)}
+  .serppane.win > .mono{color:var(--signal-strong)}
+  .g{margin-top:16px;border:1px solid var(--line);background:#fff;padding:18px 18px 20px;font-family:Arial,Helvetica,sans-serif}
+  .g + .g{margin-top:12px}
+  .g .crumb{font-size:12px;color:#4d5156}
+  .g .crumb b{color:#202124;font-weight:400}
+  .g .title{margin-top:3px;font-size:17px;color:#1a0dab;line-height:1.3}
+  .g .desc{margin-top:4px;font-size:13px;color:#4d5156;line-height:1.5}
+  .g .rich{display:flex;gap:14px;margin-top:10px}
+  .g .thumb{width:74px;height:74px;flex:none;border:1px solid #e0e0e0;background:#f8f9fa;display:grid;place-items:center}
+  .g .thumb svg{width:52px;height:52px}
+  .g .meta{font-size:13px;color:#4d5156}
+  .g .stars{color:#f2a33c;font-size:13px;letter-spacing:1px}
+  .g .stars i{font-style:normal;color:#70757a;margin-left:6px;font-size:12px}
+  .g .stock{color:#188038;font-weight:600;font-size:12px}
+  .g .chiprow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .g .gchip{border:1px solid #dadce0;border-radius:14px;padding:3px 11px;font-size:12px;color:#3c4043}
+  .serpnote{margin-top:14px;font-size:0.78rem;color:var(--ink-3)}
+
   /* pipeline diagram */
   .pipe{padding:56px 0 64px}
   .pipe p.sub{margin-top:12px;max-width:64ch;color:var(--ink-2)}
@@ -155,14 +179,14 @@
   @media print {
     body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .hero{padding:32px 0 24px}
-    .bars,.cmp,.speed,.pipe,.receipts{padding:26px 0 30px}
+    .bars,.cmp,.speed,.pipe,.serp,.receipts{padding:26px 0 30px}
     .ledger .inner{padding-top:26px;padding-bottom:30px}
     .tablewrap{overflow:visible;border:1px solid var(--line)}
     table{min-width:0;font-size:0.72rem}
     th,td{padding:8px 10px}
     thead{display:table-header-group}
-    tr,.rcard,.stop,.ringcard,.barrow,.rings,.diagram,.chips{break-inside:avoid}
-    .bars,.pipe,.receipts,.ledger{break-before:page}
+    tr,.rcard,.stop,.ringcard,.barrow,.rings,.diagram,.chips,.serppane,.serpgrid{break-inside:avoid}
+    .bars,.pipe,.serp,.receipts,.ledger{break-before:page}
     .chips .tally{display:none}
     .chips span{padding:5px 10px}
     .band .wrap{grid-template-columns:repeat(4,1fr)}
@@ -190,7 +214,7 @@
     <div class="stat"><b>8,146</b><span>pages built from your own HubSpot data — every product, category, state and city</span></div>
     <div class="stat"><b><em>97.8%</em></b><span>of today's Google-ranked URLs carried over or 301-redirected — audited, not assumed</span></div>
     <div class="stat"><b>3,893</b><span>redirects mapped old→new, delivered as an importable file — including gaps the agency's map misses</span></div>
-    <div class="stat"><b>95<span style="font-size:1rem;font-weight:400">/100</span></b><span>Google Lighthouse speed score on product pages, before production compression</span></div>
+    <div class="stat"><b>99<span style="font-size:1rem;font-weight:400">/100</span></b><span>Google Lighthouse speed score on product pages — measured on the live deployment</span></div>
   </div>
 </section>
 
@@ -198,24 +222,21 @@
   <div class="wrap">
     <p class="kicker mono"><span class="tally"></span>The stakes</p>
     <h2 class="display">What happens to 3,991 ranked URLs on launch day.</h2>
-    <p class="sub">Every URL on the current site is an asset — a page Google already knows, ranks and sends customers to. A migration either carries each one across, redirects it, or loses it.</p>
+    <p class="sub">Every URL on the current site is an asset — a page Google already knows, ranks and sends customers to. We tested all of them against both rebuilds. The agency keeps them working — by publishing the entire site twice. Every product and location page exists at two competing addresses, both telling Google they're the real one, 12,465 URLs submitted for a catalog of about 8,000 pages.</p>
 
     <div class="barrow">
-      <div class="barhead"><span class="who">Current site <small>the baseline</small></span><span class="val">3,991 ranked URLs</span></div>
+      <div class="barhead"><span class="who">Current site <small>the baseline</small></span><span class="val">3,991 ranked URLs · one address each</span></div>
       <div class="track"><div class="seg base" style="width:100%"></div></div>
     </div>
 
     <div class="barrow">
-      <div class="barhead"><span class="who">Agency rebuild <small>staging</small></span><span class="val">≈ 8% kept · rest unaudited · dead redirects found</span></div>
-      <div class="track">
-        <div class="seg ok" style="width:8%"></div>
-        <div class="seg hatch" style="width:86%"></div>
-        <div class="seg hole" style="width:6%"></div>
-      </div>
+      <div class="barhead"><span class="who">Agency rebuild <small>staging · tested today, all 3,991</small></span><span class="val">URLs answer — as two competing copies of every page</span></div>
+      <div class="track" style="height:17px"><div class="seg hatch" style="width:97.6%"></div><div class="seg ok" style="width:2.4%"></div></div>
+      <div class="track" style="height:17px;margin-top:2px"><div class="seg hatch" style="width:100%"></div></div>
     </div>
 
     <div class="barrow">
-      <div class="barhead"><span class="who">This build</span><span class="val">97.8% verified · 2.2% awaiting keep-or-drop decisions</span></div>
+      <div class="barhead"><span class="who">This build <small>tested today, all 3,991</small></span><span class="val">97.8% verified · one address per page · 2.2% awaiting keep-or-drop decisions</span></div>
       <div class="track">
         <div class="seg ok" style="width:14%"></div>
         <div class="seg oursfill" style="width:83.8%"></div>
@@ -226,8 +247,7 @@
     <div class="barlegend">
       <span><span class="chip" style="background:var(--ok)"></span>Same URL keeps working</span>
       <span><span class="chip" style="background:var(--signal)"></span>301-redirected — machine-verified</span>
-      <span><span class="chip seg hatch"></span>Unverified / pending decision</span>
-      <span><span class="chip seg hole"></span>Broken redirects found on spot-check</span>
+      <span><span class="chip seg hatch"></span>Duplicated / pending decision</span>
     </div>
   </div>
 </section>
@@ -251,13 +271,13 @@
         <tr>
           <th scope="row">Existing ranked URLs preserved or redirected</th>
           <td>— <small>it is the baseline</small></td>
-          <td><span class="part">Partial</span><small>301 map exists but has holes — we found dead redirects on the first spot-check</small></td>
+          <td><span class="part">Yes — published twice</span><small>old URLs kept as a full duplicate copy of the site; 12,465 sitemap URLs for ~8,000 pages; stragglers still 404 (e.g. one product page)</small></td>
           <td class="ours"><span class="yes">97.8% audited</span><small>3,893 redirects, every one machine-verified; remaining 2.2% is content awaiting a keep-or-drop decision</small></td>
         </tr>
         <tr>
           <th scope="row">Duplicate content</th>
           <td><span class="part">Some</span><small>mixed location URL styles</small></td>
-          <td><span class="no">Severe</span><small>every category published under up to 5 different URLs, all competing with each other</small></td>
+          <td><span class="no">Severe</span><small>~3,800 page pairs at two self-canonical URLs each, plus categories under up to 5 URL trees — Google must guess which copy ranks</small></td>
           <td class="ours"><span class="yes">None</span><small>one canonical URL per page; duplicate twins redirect or canonicalize</small></td>
         </tr>
         <tr>
@@ -269,7 +289,7 @@
         <tr>
           <th scope="row">Sitemap hygiene</th>
           <td><span class="part">Dated</span><small>Woo leftovers (/shop, /wishlist)</small></td>
-          <td><span class="no">Polluted</span><small>test pages, "-old" pages, "-1" duplicate slugs and /checkout submitted to Google</small></td>
+          <td><span class="no">Polluted</span><small>both site copies submitted, plus test pages, "-old" pages, "-1" duplicate slugs and /checkout</small></td>
           <td class="ours"><span class="yes">Clean</span><small>real pages only; redirects excluded automatically</small></td>
         </tr>
         <tr><th scope="rowgroup" colspan="4">Rich results &amp; technical SEO</th></tr>
@@ -320,25 +340,70 @@
   <div class="wrap">
     <p class="kicker mono"><span class="tally"></span>Speed customers feel</p>
     <h2 class="display">Google Lighthouse, mobile.</h2>
-    <p class="sub">Static pages, no database, next-gen images. Measured before production compression — live scores go higher, not lower.</p>
+    <p class="sub">Static pages, no database, next-gen images, fonts that never block first paint. Measured on the live preview deployment — every template in the green.</p>
     <div class="rings">
       <div class="ringcard">
-        <div class="ring" style="background:conic-gradient(var(--ok) 0 342deg, var(--line) 342deg 360deg)"><b>95</b></div>
+        <div class="ring" style="background:conic-gradient(var(--ok) 0 356deg, var(--line) 356deg 360deg)"><b>99</b></div>
         <p>Product pages</p><span>this build</span>
       </div>
       <div class="ringcard">
-        <div class="ring" style="background:conic-gradient(var(--ok) 0 317deg, var(--line) 317deg 360deg)"><b>88</b></div>
+        <div class="ring" style="background:conic-gradient(var(--ok) 0 331deg, var(--line) 331deg 360deg)"><b>92</b></div>
         <p>Location pages</p><span>this build</span>
       </div>
       <div class="ringcard">
-        <div class="ring" style="background:conic-gradient(var(--warn) 0 295deg, var(--line) 295deg 360deg)"><b>82</b></div>
-        <p>Homepage</p><span>this build · rises with compression</span>
+        <div class="ring" style="background:conic-gradient(var(--ok) 0 328deg, var(--line) 328deg 360deg)"><b>91</b></div>
+        <p>Homepage</p><span>this build</span>
       </div>
       <div class="ringcard">
         <div class="ring dead"><b>SLOW</b></div>
         <p>Current site</p><span>legacy theme + plugin stack</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="serp">
+  <div class="wrap">
+    <p class="kicker mono"><span class="tally"></span>Rich results</p>
+    <h2 class="display">What structured data looks like in Google.</h2>
+    <p class="sub">Every page carries schema markup — machine-readable product, breadcrumb, job and company data. It's what turns a plain blue link into a listing that earns the click. The staging site has none.</p>
+    <div class="serpgrid">
+      <div class="serppane">
+        <span class="mono">Without markup — the staging site</span>
+        <div class="g">
+          <div class="crumb">45606443.hs-sites.com › computing-product › mac-studio-rentals</div>
+          <div class="title">Mac Studio Rentals</div>
+          <div class="desc">Mac Studio Rentals. Get a same day quick quote. Partner with an expert ...</div>
+        </div>
+        <div class="g">
+          <div class="crumb">45606443.hs-sites.com › location-rentals › ipad-rental-chicago-il</div>
+          <div class="title">iPad Rentals Chicago</div>
+          <div class="desc">iPad Rentals Chicago. Get a same day quick quote ...</div>
+        </div>
+      </div>
+      <div class="serppane win">
+        <span class="mono">With markup — this build</span>
+        <div class="g">
+          <div class="crumb">hartfordrents.com › Computing › <b>Mac Studio Rentals</b></div>
+          <div class="title">Mac Studio Rental — Bench-Checked, Nationwide | Hartford ...</div>
+          <div class="rich">
+            <div class="thumb"><svg viewBox="0 0 52 52"><rect x="8" y="14" width="36" height="20" rx="3" fill="#d6d8db"/><rect x="12" y="18" width="28" height="3" fill="#9aa0a6"/><circle cx="38" cy="27" r="3" fill="#9aa0a6"/></svg></div>
+            <div>
+              <div class="stars">★★★★★ <i>enabled when reviews are collected</i></div>
+              <div class="meta"><span class="stock">In stock</span> · Business &amp; education rental · Daily, weekly, monthly terms</div>
+              <div class="desc">Apple Mac Studio prepped by manufacturer-trained technicians. Overnight shipping to any venue, 24/7 support.</div>
+            </div>
+          </div>
+        </div>
+        <div class="g">
+          <div class="crumb">hartfordrents.com › Locations › Illinois › <b>Chicago</b></div>
+          <div class="title">iPad Rentals Chicago, IL | Hartford Technology Rentals</div>
+          <div class="desc">iPad rentals in Chicago with local delivery, on-site setup and 24/7 support — conferences, trade shows, training and events.</div>
+          <div class="chiprow"><span class="gchip">Audio Rentals</span><span class="gchip">Laptop Rentals</span><span class="gchip">Get a quote</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="serpnote">Illustrative mock-up of Google result treatments enabled by the markup shipped on every page (Product, Breadcrumb, Organization, JobPosting — validated). Star ratings render once review data is collected; the markup foundation for them is already in place.</p>
   </div>
 </section>
 
@@ -434,7 +499,7 @@
   <div class="wrap">
     <p class="kicker mono"><span class="tally"></span>The receipts</p>
     <h2 class="display">Findings from auditing all three sites.</h2>
-    <p class="sub">Not opinions — things currently live on the web, found while building this and fixed (or flagged) along the way.</p>
+    <p class="sub">Not opinions — everything below was re-verified against the live sites today.</p>
     <div class="rgrid">
       <div class="rcard">
         <span class="mono">Agency staging</span>
@@ -444,9 +509,9 @@
       </div>
       <div class="rcard">
         <span class="mono">Agency staging</span>
-        <h3>Redirect map has holes</h3>
-        <p>First random spot-check of their 301s found a product redirect landing on a 404. Our map covers it — and every other one we found.</p>
-        <code>/product/jbl-eon-615-speaker-rental → 404</code>
+        <h3>The site is published twice</h3>
+        <p>The same page lives at its old and new address, both claiming to be canonical. Google has to pick a winner — and splits ranking signals while it decides.</p>
+        <code>/locations/boston-ma-laptop-rental = 200 · /location-rentals/laptop-rental-boston-ma = 200</code>
       </div>
       <div class="rcard">
         <span class="mono">Agency staging</span>
